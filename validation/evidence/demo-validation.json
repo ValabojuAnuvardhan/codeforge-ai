@@ -1,0 +1,42 @@
+{
+    "repository": "validation/demo_repo (local demo)",
+    "branch": "demo",
+    "task": {
+        "id": "CF-DEMO-001",
+        "title": "Handle Empty Input Safely",
+        "type": "Bug Fix",
+        "description": "Handle None and empty input without crashing.",
+        "acceptance_criteria": [
+            "Empty input should not crash.",
+            "None input should return an empty string.",
+            "Valid input should remain unchanged."
+        ]
+    },
+    "checks": {
+        "original_tests": {
+            "status": "PASS",
+            "exit_code": 0,
+            "passed": 1,
+            "failed": 0,
+            "duration_seconds": 1.49,
+            "logs": ".                                                                        [100%]\n1 passed in 0.03s\n\n"
+        },
+        "solution_tests": {
+            "status": "PASS",
+            "exit_code": 0,
+            "passed": 3,
+            "failed": 0,
+            "duration_seconds": 1.42,
+            "logs": "...                                                                      [100%]\n3 passed in 0.05s\n\n"
+        },
+        "removed_solution_tests": {
+            "status": "FAIL",
+            "exit_code": 1,
+            "passed": 2,
+            "failed": 1,
+            "duration_seconds": 1.67,
+            "logs": "F..                                                                      [100%]\n================================== FAILURES ===================================\n______________________________ test_empty_input _______________________________\n\n    def test_empty_input():\n>       assert normalize_name(None) == \"\"\n               ^^^^^^^^^^^^^^^^^^^^\n\n__codeforge_generated_tests__\\test_app.py:4: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nvalue = None\n\n    def normalize_name(value):\n>       return value.strip()\n               ^^^^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'strip'\n\napp.py:2: AttributeError\n=========================== short test summary info ===========================\nFAILED __codeforge_generated_tests__/test_app.py::test_empty_input - Attribut...\n1 failed, 2 passed in 0.25s\n\n"
+        }
+    },
+    "validation_passed": true
+}
