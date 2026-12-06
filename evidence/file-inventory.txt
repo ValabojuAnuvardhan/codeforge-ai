@@ -1,10 +1,11 @@
-CodeForge AI staged submission file inventory
-Generated from the reviewed Git index on codex/codeforge-completion.
+CodeForge AI committed file inventory
+Generated from the complete Git index on codex/codeforge-completion.
 The list includes this inventory file.
 
 .env.example
 .gitignore
 README.md
+codeforge-ai/.gitignore
 codeforge-ai/README.md
 codeforge-ai/dashboard/__init__.py
 codeforge-ai/dashboard/app.py
@@ -190,15 +191,28 @@ pipeline/harbor.py
 pipeline/recipes.py
 pipeline/validation.py
 pyproject.toml
+pytest.ini
+repository/__init__.py
 repository/baseline_runner.py
 repository/contracts.py
+repository/git_manager.py
+repository/language_detector.py
+repository/repo_mapper.py
+repository/repo_scanner.py
 repository/workspace_manager.py
+tests/__init__.py
 tests/test_baseline_runner.py
 tests/test_cli.py
 tests/test_contracts.py
 tests/test_dashboard_data.py
 tests/test_dashboard_jobs.py
 tests/test_factory.py
+tests/test_git_manager.py
+tests/test_git_manager_integration.py
 tests/test_harbor.py
+tests/test_language_detector.py
+tests/test_repo_intelligence_integration.py
+tests/test_repo_mapper.py
+tests/test_repo_scanner.py
 tests/test_validation.py
 tests/test_workspace_manager.py
