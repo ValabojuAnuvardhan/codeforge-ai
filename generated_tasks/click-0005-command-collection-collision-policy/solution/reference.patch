@@ -1,0 +1,84 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2155,35 +2155,73 @@
+     """
+ 
+     sources: list[Group]
++    collision_policy: str
+ 
+     def __init__(
+         self,
+         name: str | None = None,
+         sources: list[Group] | None = None,
++        collision_policy: str = "first",
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
++
++        if collision_policy not in {"first", "error"}:
++            raise ValueError("collision_policy must be 'first' or 'error'.")
++
+         #: The list of registered groups.
+         self.sources = sources or []
++        self.collision_policy = collision_policy
+ 
+     def add_source(self, group: Group) -> None:
+         """Add a group as a source of commands."""
+         self.sources.append(group)
+ 
++    def _source_matches(
++        self, ctx: Context, cmd_name: str
++    ) -> list[tuple[Group, Command]]:
++        return [
++            (source, command)
++            for source in self.sources
++            if (command := source.get_command(ctx, cmd_name)) is not None
++        ]
++
++    def resolve_command(
++        self, ctx: Context, args: list[str]
++    ) -> tuple[str | None, Command | None, list[str]]:
++        cmd_name = make_str(args[0])
++
++        if super().get_command(ctx, cmd_name) is None:
++            if ctx.token_normalize_func is not None:
++                cmd_name = ctx.token_normalize_func(cmd_name)
++
++            matches = self._source_matches(ctx, cmd_name)
++
++            if self.collision_policy == "error" and len(matches) > 1:
++                names = ", ".join(source.name or "<unnamed>" for source, _ in matches)
++                ctx.fail(
++                    _(
++                        "Command {name!r} is provided by multiple sources: {names}."
++                    ).format(name=cmd_name, names=names)
++                )
++
++        return super().resolve_command(ctx, args)
++
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         rv = super().get_command(ctx, cmd_name)
+ 
+         if rv is not None:
+             return rv
+ 
+-        for source in self.sources:
+-            rv = source.get_command(ctx, cmd_name)
+-
+-            if rv is not None:
+-                if self.chain:
+-                    _check_nested_chain(self, cmd_name, rv)
+-
+-                return rv
++        matches = self._source_matches(ctx, cmd_name)
++
++        if matches:
++            rv = matches[0][1]
++
++            if self.chain:
++                _check_nested_chain(self, cmd_name, rv)
++
++            return rv
+ 
+         return None
+ 

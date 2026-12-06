@@ -1,0 +1,26 @@
+{
+  "repository_path": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+  "source_url": "workspace/pallets-click-8.5.1",
+  "commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "primary_language": "Python",
+  "languages": [
+    "Python",
+    "Shell"
+  ],
+  "file_count": 179,
+  "manifests": [
+    "examples/aliases/pyproject.toml",
+    "examples/colors/pyproject.toml",
+    "examples/completion/pyproject.toml",
+    "examples/complex/pyproject.toml",
+    "examples/imagepipe/pyproject.toml",
+    "examples/inout/pyproject.toml",
+    "examples/naval/pyproject.toml",
+    "examples/repo/pyproject.toml",
+    "examples/termui/pyproject.toml",
+    "examples/validation/pyproject.toml",
+    "pyproject.toml"
+  ],
+  "test_file_count": 59,
+  "symbol_count": 2008
+}

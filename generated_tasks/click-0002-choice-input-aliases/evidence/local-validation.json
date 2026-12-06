@@ -1,0 +1,85 @@
+{
+  "task_id": "click-0002-choice-input-aliases",
+  "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+  "stages": {
+    "baseline_regression": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases\\tests\\regression_tests\\test_Choice.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.498,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.05s\n"
+    },
+    "nop_feature": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 1.199,
+      "passed": 0,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n_____ test_choice_aliases_return_canonical_values_and_keep_help_canonical _____\n\n    def test_choice_aliases_return_canonical_values_and_keep_help_canonical():\n>       choice = click.Choice(\n            [\"development\", \"production\"],\n            aliases={\"dev\": \"development\", \"prod\": \"production\"},\n        )\nE       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py:8: TypeError\n_____ test_choice_aliases_share_normalization_and_reject_invalid_mappings _____\n\n    def test_choice_aliases_share_normalization_and_reject_invalid_mappings():\n>       choice = click.Choice(\n            [\"production\"], case_sensitive=False, aliases={\"live\": \"production\"}\n        )\nE       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py:29: TypeError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py::test_choice_aliases_return_canonical_values_and_keep_help_canonical\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py::test_choice_aliases_share_normalization_and_reject_invalid_mappings\n2 failed in 0.23s\n"
+    },
+    "oracle_feature": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.599,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "..                                                                       [100%]\n2 passed in 0.55s\n"
+    },
+    "oracle_regression": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases\\tests\\regression_tests\\test_Choice.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.074,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.04s\n"
+    }
+  },
+  "passed": true,
+  "patch_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "patch_apply": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "evidence_path": "evidence/local-validation.json",
+  "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0002-choice-input-aliases-local-validation.json"
+}

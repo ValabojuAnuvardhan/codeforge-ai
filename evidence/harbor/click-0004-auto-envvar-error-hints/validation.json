@@ -1,0 +1,49 @@
+{
+  "task_dir": "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints",
+  "runs": {
+    "nop": {
+      "agent": "nop",
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "$PROJECT_ROOT\\evidence\\harbor\\click-0004-auto-envvar-error-hints\\nop",
+        "--no-delete",
+        "-y"
+      ],
+      "exit_code": 1,
+      "reward": null,
+      "outcome": "blocked: docker unavailable",
+      "stdout": "",
+      "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+        "run",
+        "-p",
+        "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "$PROJECT_ROOT\\evidence\\harbor\\click-0004-auto-envvar-error-hints\\oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "exit_code": 1,
+      "reward": null,
+      "outcome": "blocked: docker unavailable",
+      "stdout": "",
+      "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+    }
+  }
+}

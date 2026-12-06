@@ -1,0 +1,4 @@
+[
+  "tests/feature_tests/test_codeforge_collection_collisions.py::test_command_collection_can_reject_ambiguous_source_commands",
+  "tests/feature_tests/test_codeforge_collection_collisions.py::test_collection_collision_policy_validates_and_direct_commands_win"
+]

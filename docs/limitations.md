@@ -1,0 +1,11 @@
+# Limitations and submission status
+
+- The implemented provider is a deterministic catalog of five Click behavior recipes. No LLM opportunity-discovery or model-based synthesis integration is present.
+- The package builder supports the Python/pytest Click adapter. Zod and JsonCpp need their own source anchors, test runners, and environment planners.
+- Harbor 0.25.0 lint passed on all five generated packages. Harbor NOP and Oracle commands were attempted for all five, but every attempt exited 1 before task execution because Docker is not installed; rewards are null. See `evidence/submission-validation.json` and each package's `evidence/harbor/` logs.
+- Local validation passed for all five packages: baseline regressions passed, feature tests failed without the solution as expected, patches applied, and patched feature/regression tests passed. This local result is separate from official Harbor execution.
+- The Click baseline build and test result are recorded in `evidence/baseline/click-baseline.json` and `evidence/baseline/click-pytest.log`. The isolated editable build initially could not fetch Flit from PyPI; it succeeded using the already installed Flit backend with build isolation disabled.
+- Final full CodeForge suite: **112 passed in 43.08 seconds**. The earlier sandbox-restricted run reported 105 passed and 7 failed because the sandbox blocked Git's MSYS named-object setup; the same full suite passed when rerun outside that boundary. No tests were skipped or suppressed to obtain the passing result. Both logs are in `evidence/project-tests/`.
+- The focused implementation suite passed: **41 passed**. The app and backend Python files also passed `py_compile`.
+- The dashboard was implemented against its existing Streamlit technology, but Streamlit itself could not be installed here because PyPI DNS resolution failed. The app has not been launched in a browser, so visual screenshots and responsive browser checks are not available.
+- The final end-to-end CLI generated and locally validated five packages and linted them with Harbor 0.25.0. It exited 1 because Docker was unavailable; all NOP and Oracle attempts are recorded as blocked with null rewards. See `evidence/end-to-end/cli-output.log` and `evidence/submission-validation.json`.

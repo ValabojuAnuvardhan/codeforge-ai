@@ -1,0 +1,2 @@
+.venv/Scripts/harbor.exe lint --json generated_tasks/click-0002-choice-input-aliases
+working_directory=$PROJECT_ROOT

@@ -1,0 +1,87 @@
+{
+  "task_id": "click-0003-path-expand-user",
+  "title": "Add Opt-In Home Directory Expansion for Paths",
+  "task_type": "feature",
+  "description": "Expand a leading home-directory marker only when the caller opts in.",
+  "source_repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "source_paths": [
+    "src/click/types.py"
+  ],
+  "symbols": [
+    "Path.__init__",
+    "Path.convert",
+    "Path.to_info_dict"
+  ],
+  "feature_test_ids": [
+    "tests/feature_tests/test_codeforge_path_expand_user.py::test_path_can_expand_home_only_when_explicitly_requested",
+    "tests/feature_tests/test_codeforge_path_expand_user.py::test_path_expand_user_keeps_allowed_dash_unchanged",
+    "tests/feature_tests/test_codeforge_path_expand_user.py::test_path_expand_user_is_exposed_in_info_dict"
+  ],
+  "regression_test_ids": [
+    "tests/regression_tests/test_Path.py::test_path_type"
+  ],
+  "reference_patch_sha256": "5ff5c149a4260fa513cd742fb998a1a1b74f0b3d3e831fdb90c6187a8942a95a",
+  "validation": {
+    "baseline": "passed",
+    "nop": "blocked: docker unavailable",
+    "oracle": "blocked: docker unavailable"
+  },
+  "local_validation": {
+    "passed": true,
+    "evidence_path": "evidence/local-validation.json",
+    "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0003-path-expand-user-local-validation.json",
+    "stages": {
+      "baseline_regression": {
+        "exit_code": 0,
+        "duration_seconds": 2.1,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 2
+      },
+      "nop_feature": {
+        "exit_code": 1,
+        "duration_seconds": 1.271,
+        "passed": 0,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_feature": {
+        "exit_code": 0,
+        "duration_seconds": 1.725,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_regression": {
+        "exit_code": 0,
+        "duration_seconds": 1.842,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 2
+      }
+    },
+    "patch_check_exit_code": 0,
+    "patch_apply_exit_code": 0
+  },
+  "harbor_validation": {
+    "nop": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/nop",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0003-path-expand-user\\nop"
+    },
+    "oracle": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/oracle",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0003-path-expand-user\\oracle"
+    }
+  }
+}

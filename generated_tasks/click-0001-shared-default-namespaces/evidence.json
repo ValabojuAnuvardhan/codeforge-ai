@@ -1,0 +1,85 @@
+{
+  "task_id": "click-0001-shared-default-namespaces",
+  "title": "Support Shared Nested Command Defaults",
+  "task_type": "requirement_change",
+  "description": "Merge a shared child-default namespace with a named child override.",
+  "source_repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "source_paths": [
+    "src/click/core.py"
+  ],
+  "symbols": [
+    "Context.__init__",
+    "Context.default_map"
+  ],
+  "feature_test_ids": [
+    "tests/feature_tests/test_codeforge_shared_defaults.py::test_shared_defaults_merge_with_command_overrides_without_mutation",
+    "tests/feature_tests/test_codeforge_shared_defaults.py::test_command_line_and_environment_keep_precedence_over_shared_defaults"
+  ],
+  "regression_test_ids": [
+    "tests/regression_tests/test_defaults.py::test_default_map_source"
+  ],
+  "reference_patch_sha256": "b6cc6d427d535b6b778a3bf254e131658784c924b3f6a9428614ff6a1542bd84",
+  "validation": {
+    "baseline": "passed",
+    "nop": "blocked: docker unavailable",
+    "oracle": "blocked: docker unavailable"
+  },
+  "local_validation": {
+    "passed": true,
+    "evidence_path": "evidence/local-validation.json",
+    "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0001-shared-default-namespaces-local-validation.json",
+    "stages": {
+      "baseline_regression": {
+        "exit_code": 0,
+        "duration_seconds": 1.464,
+        "passed": 46,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "nop_feature": {
+        "exit_code": 1,
+        "duration_seconds": 1.254,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_feature": {
+        "exit_code": 0,
+        "duration_seconds": 1.421,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_regression": {
+        "exit_code": 0,
+        "duration_seconds": 1.028,
+        "passed": 46,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "patch_check_exit_code": 0,
+    "patch_apply_exit_code": 0
+  },
+  "harbor_validation": {
+    "nop": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/nop",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0001-shared-default-namespaces\\nop"
+    },
+    "oracle": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/oracle",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0001-shared-default-namespaces\\oracle"
+    }
+  }
+}

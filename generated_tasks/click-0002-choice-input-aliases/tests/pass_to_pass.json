@@ -1,0 +1,3 @@
+[
+  "tests/regression_tests/test_Choice.py::test_choice_get_invalid_choice_message"
+]

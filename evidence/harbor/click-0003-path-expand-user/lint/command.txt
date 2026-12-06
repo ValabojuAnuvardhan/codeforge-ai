@@ -1,0 +1,2 @@
+.venv/Scripts/harbor.exe lint --json generated_tasks/click-0003-path-expand-user
+working_directory=$PROJECT_ROOT

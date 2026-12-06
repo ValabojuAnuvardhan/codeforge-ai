@@ -1,0 +1,2 @@
+.venv/Scripts/harbor.exe lint --json generated_tasks/click-0004-auto-envvar-error-hints
+working_directory=$PROJECT_ROOT

@@ -1,0 +1,85 @@
+{
+  "task_id": "click-0004-auto-envvar-error-hints",
+  "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+  "stages": {
+    "baseline_regression": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\regression_tests\\test_options.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.466,
+      "passed": 676,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "........................................................................ [ 10%]\n........................................................................ [ 21%]\n........................................................................ [ 31%]\n........................................................................ [ 42%]\n........................................................................ [ 53%]\n........................................................................ [ 63%]\n........................................................................ [ 74%]\n........................................................................ [ 85%]\n........................................................................ [ 95%]\n............................                                             [100%]\n676 passed in 0.90s\n"
+    },
+    "nop_feature": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\feature_tests\\test_codeforge_auto_envvar_hints.py"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 1.212,
+      "passed": 1,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n_________ test_auto_envvar_is_shown_in_required_and_conversion_errors _________\n\n    def test_auto_envvar_is_shown_in_required_and_conversion_errors():\n        @click.command(context_settings={\"auto_envvar_prefix\": \"my-app\"})\n        @click.option(\"--port\", required=True, type=int, show_envvar=True)\n        def cli(port):\n            click.echo(port)\n    \n        runner = CliRunner()\n        missing = runner.invoke(cli, [])\n        invalid = runner.invoke(cli, [\"--port\", \"not-an-int\"])\n    \n        assert missing.exit_code == 2\n        assert invalid.exit_code == 2\n>       assert \"env var: 'MY_APP_PORT'\" in missing.output\nE       assert \"env var: 'MY_APP_PORT'\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--port'.\\n\"\nE        +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--port'.\\n\" = <Result SystemExit(2)>.output\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\feature_tests\\test_codeforge_auto_envvar_hints.py:17: AssertionError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\feature_tests\\test_codeforge_auto_envvar_hints.py::test_auto_envvar_is_shown_in_required_and_conversion_errors\n1 failed, 1 passed in 0.21s\n"
+    },
+    "oracle_feature": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\feature_tests\\test_codeforge_auto_envvar_hints.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.551,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "..                                                                       [100%]\n2 passed in 0.54s\n"
+    },
+    "oracle_regression": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\regression_tests\\test_options.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.962,
+      "passed": 676,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "........................................................................ [ 10%]\n........................................................................ [ 21%]\n........................................................................ [ 31%]\n........................................................................ [ 42%]\n........................................................................ [ 53%]\n........................................................................ [ 63%]\n........................................................................ [ 74%]\n........................................................................ [ 85%]\n........................................................................ [ 95%]\n............................                                             [100%]\n676 passed in 0.88s\n"
+    }
+  },
+  "passed": true,
+  "patch_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "patch_apply": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "evidence_path": "evidence/local-validation.json",
+  "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0004-auto-envvar-error-hints-local-validation.json"
+}

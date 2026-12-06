@@ -1,0 +1,4 @@
+[
+  "tests/feature_tests/test_codeforge_auto_envvar_hints.py::test_auto_envvar_is_shown_in_required_and_conversion_errors",
+  "tests/feature_tests/test_codeforge_auto_envvar_hints.py::test_auto_envvar_hints_respect_explicit_names_and_disclosure_settings"
+]

@@ -1,0 +1,11 @@
+{
+  "name": "baseline",
+  "outcome": "passed",
+  "exit_code": 0,
+  "evidence_paths": [
+    "stdout.log",
+    "stderr.log",
+    "command.txt"
+  ],
+  "summary": "Baseline tests passed in 11.41 seconds."
+}

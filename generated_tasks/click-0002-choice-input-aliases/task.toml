@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "codeforge-ai/click__click-0002-choice-input-aliases"
+description = "Accept concise values while returning only a declared canonical Choice value."
+authors = [{ name = "CodeForge AI" }]
+keywords = ["python", "click", "feature", "codeforge"]
+
+[metadata]
+difficulty = "medium"
+category = "programming"
+license = "BSD-3-Clause"
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 20480
+network_mode = "no-network"

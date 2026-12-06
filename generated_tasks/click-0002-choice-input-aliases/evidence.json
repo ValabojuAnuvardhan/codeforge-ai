@@ -1,0 +1,86 @@
+{
+  "task_id": "click-0002-choice-input-aliases",
+  "title": "Add Canonical Choice Input Aliases",
+  "task_type": "feature",
+  "description": "Accept concise values while returning only a declared canonical Choice value.",
+  "source_repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "source_paths": [
+    "src/click/types.py"
+  ],
+  "symbols": [
+    "Choice.__init__",
+    "Choice.convert",
+    "Choice.normalize_choice"
+  ],
+  "feature_test_ids": [
+    "tests/feature_tests/test_codeforge_choice_aliases.py::test_choice_aliases_return_canonical_values_and_keep_help_canonical",
+    "tests/feature_tests/test_codeforge_choice_aliases.py::test_choice_aliases_share_normalization_and_reject_invalid_mappings"
+  ],
+  "regression_test_ids": [
+    "tests/regression_tests/test_Choice.py::test_choice_get_invalid_choice_message"
+  ],
+  "reference_patch_sha256": "766ee0bbc0ea760379111b0395e62c2b1c625dfe937c18ac86aa857f25834e55",
+  "validation": {
+    "baseline": "passed",
+    "nop": "blocked: docker unavailable",
+    "oracle": "blocked: docker unavailable"
+  },
+  "local_validation": {
+    "passed": true,
+    "evidence_path": "evidence/local-validation.json",
+    "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0002-choice-input-aliases-local-validation.json",
+    "stages": {
+      "baseline_regression": {
+        "exit_code": 0,
+        "duration_seconds": 1.498,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "nop_feature": {
+        "exit_code": 1,
+        "duration_seconds": 1.199,
+        "passed": 0,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_feature": {
+        "exit_code": 0,
+        "duration_seconds": 1.599,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_regression": {
+        "exit_code": 0,
+        "duration_seconds": 1.074,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "patch_check_exit_code": 0,
+    "patch_apply_exit_code": 0
+  },
+  "harbor_validation": {
+    "nop": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/nop",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0002-choice-input-aliases\\nop"
+    },
+    "oracle": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/oracle",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0002-choice-input-aliases\\oracle"
+    }
+  }
+}

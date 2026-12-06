@@ -143,6 +143,23 @@ def test_task_candidate_requires_acceptance_criteria():
         )
 
 
+def test_task_candidate_rejects_out_of_scope_bug_fixes():
+    with pytest.raises(ValueError, match="Only feature"):
+        TaskCandidate(
+            task_id="task-bugfix",
+            title="Fix a defect",
+            description="Repair existing behavior.",
+            task_type="bugfix",
+            requirements=("Correct the defect.",),
+            acceptance_criteria=("The defect no longer occurs.",),
+            target_files=("app.py",),
+            test_strategy=("Add a regression test.",),
+            rationale="Prevent the defect.",
+            difficulty="easy",
+            source_commit_sha="a" * 40,
+        )
+
+
 def test_validation_report_requires_all_three_gates():
     report = ValidationReport(
         task_id="task-001",

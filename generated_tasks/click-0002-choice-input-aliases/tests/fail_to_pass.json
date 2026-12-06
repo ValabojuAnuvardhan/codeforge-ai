@@ -1,0 +1,4 @@
+[
+  "tests/feature_tests/test_codeforge_choice_aliases.py::test_choice_aliases_return_canonical_values_and_keep_help_canonical",
+  "tests/feature_tests/test_codeforge_choice_aliases.py::test_choice_aliases_share_normalization_and_reject_invalid_mappings"
+]

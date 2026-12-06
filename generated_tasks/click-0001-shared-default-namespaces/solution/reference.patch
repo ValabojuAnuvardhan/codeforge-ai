@@ -1,0 +1,20 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -394,7 +394,16 @@
+             and parent is not None
+             and parent.default_map is not None
+         ):
+-            default_map = parent.default_map.get(info_name)
++            shared_defaults = parent.default_map.get("*")
++            command_defaults = parent.default_map.get(info_name)
++
++            if isinstance(shared_defaults, abc.Mapping):
++                default_map = dict(shared_defaults)
++
++                if isinstance(command_defaults, abc.Mapping):
++                    default_map.update(command_defaults)
++            else:
++                default_map = command_defaults
+ 
+         self.default_map = default_map
+ 

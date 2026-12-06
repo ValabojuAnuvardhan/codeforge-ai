@@ -1,0 +1,5 @@
+[
+  "tests/feature_tests/test_codeforge_path_expand_user.py::test_path_can_expand_home_only_when_explicitly_requested",
+  "tests/feature_tests/test_codeforge_path_expand_user.py::test_path_expand_user_keeps_allowed_dash_unchanged",
+  "tests/feature_tests/test_codeforge_path_expand_user.py::test_path_expand_user_is_exposed_in_info_dict"
+]

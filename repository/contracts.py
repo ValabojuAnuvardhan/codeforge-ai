@@ -136,7 +136,6 @@ class TaskCandidate:
 
     task_type: Literal[
         "feature",
-        "bugfix",
         "requirement_change",
     ]
 
@@ -172,6 +171,11 @@ class TaskCandidate:
 
         if not self.test_strategy:
             raise ValueError("A task needs a test strategy.")
+
+        if self.task_type not in {"feature", "requirement_change"}:
+            raise ValueError(
+                "Only feature and requirement_change tasks are in scope."
+            )
 
         for path in self.target_files:
             _validate_relative_path(path, "target file")

@@ -1,0 +1,4 @@
+[
+  "tests/feature_tests/test_codeforge_shared_defaults.py::test_shared_defaults_merge_with_command_overrides_without_mutation",
+  "tests/feature_tests/test_codeforge_shared_defaults.py::test_command_line_and_environment_keep_precedence_over_shared_defaults"
+]

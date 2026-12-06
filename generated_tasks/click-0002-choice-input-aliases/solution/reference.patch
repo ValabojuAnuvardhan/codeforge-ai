@@ -1,0 +1,62 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -373,10 +373,22 @@
+     case_sensitive: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        aliases: cabc.Mapping[str, _ValueT_co] | None = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.aliases = dict(aliases or {})
++
++        for alias, choice in self.aliases.items():
++            if not isinstance(alias, str):
++                raise TypeError("Choice aliases must be strings.")
++            if choice not in self.choices:
++                raise ValueError("A choice alias must target a declared choice.")
++
++        self._normalized_alias_mapping()
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -402,6 +414,24 @@
+             )
+             for choice in self.choices
+         }
++
++    def _normalized_alias_mapping(
++        self, ctx: Context | None = None
++    ) -> cabc.Mapping[str, _ValueT_co]:
++        canonical = set(self._normalized_mapping(ctx=ctx).values())
++        result: dict[str, _ValueT_co] = {}
++
++        for alias, choice in self.aliases.items():
++            normalized = self.normalize_choice(choice=alias, ctx=ctx)
++
++            if normalized in canonical or normalized in result:
++                raise ValueError(
++                    "Choice aliases must not collide with choices or aliases."
++                )
++
++            result[normalized] = choice
++
++        return result
+ 
+     def normalize_choice(self, choice: object, ctx: Context | None) -> str:
+         """
+@@ -461,6 +491,10 @@
+         """
+         normed_value = self.normalize_choice(choice=value, ctx=ctx)
+         normalized_mapping = self._normalized_mapping(ctx=ctx)
++        normalized_aliases = self._normalized_alias_mapping(ctx=ctx)
++
++        if normed_value in normalized_aliases:
++            return normalized_aliases[normed_value]
+ 
+         try:
+             return next(

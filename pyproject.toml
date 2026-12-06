@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeforge-ai"
+version = "0.1.0"
+description = "Repository-grounded coding task factory with Harbor validation"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "CodeForge AI team" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+harbor = ["harbor==0.25.*"]
+
+[project.scripts]
+codeforge = "pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pipeline*", "repository*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

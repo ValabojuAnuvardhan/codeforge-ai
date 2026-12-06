@@ -149,6 +149,16 @@ def _validated_test_paths(
         if relative.suffix.lower() != ".py":
             continue
 
+        # Repository scanners may classify every Python file under a `tests/`
+        # directory as a test candidate. Pytest's default file patterns are
+        # narrower: explicitly executing typing examples, conftest modules,
+        # and test helpers can run unsupported scripts or hang the baseline.
+        if not (
+            relative.name.startswith("test_")
+            or relative.name.endswith("_test.py")
+        ):
+            continue
+
         candidate = root.joinpath(*relative.parts)
 
         try:

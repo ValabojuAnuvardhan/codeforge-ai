@@ -1,0 +1,15 @@
+{
+  "task_id": "click-0004-auto-envvar-error-hints",
+  "harbor_version": "0.25.0",
+  "command": [
+    ".venv/Scripts/harbor.exe",
+    "lint",
+    "--json",
+    "generated_tasks/click-0004-auto-envvar-error-hints"
+  ],
+  "working_directory": "$PROJECT_ROOT",
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "status": "passed"
+}

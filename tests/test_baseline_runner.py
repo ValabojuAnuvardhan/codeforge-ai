@@ -6,6 +6,7 @@ import pytest
 from repository.baseline_runner import (
     BaselineRunnerConfig,
     BaselineRunnerError,
+    _validated_test_paths,
     run_baseline_tests,
 )
 from repository.repo_mapper import enrich_repo_index
@@ -86,6 +87,18 @@ def test_no_python_tests_is_skipped(tmp_path):
 
     assert stage.outcome == "skipped"
     assert stage.exit_code is None
+
+
+def test_baseline_uses_pytest_test_module_patterns_not_helpers(tmp_path):
+    root = tmp_path / "repo"
+    (root / "tests" / "typing").mkdir(parents=True)
+    (root / "tests" / "test_feature.py").write_text("def test_feature(): pass\n", encoding="utf-8")
+    (root / "tests" / "conftest.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (root / "tests" / "helper.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (root / "tests" / "typing" / "typing_prompt.py").write_text("VALUE = 1\n", encoding="utf-8")
+    index = scan_repository(root)
+
+    assert _validated_test_paths(root, index) == ("tests/test_feature.py",)
 
 
 def test_evidence_directory_cannot_be_inside_repository(tmp_path):

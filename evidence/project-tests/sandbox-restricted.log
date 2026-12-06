@@ -1,0 +1,109 @@
+...........................................F.FFF.FFF.................... [ 64%]
+........................................                                 [100%]
+================================== FAILURES ===================================
+_________________________ test_local_repository_clone _________________________
+repository\git_manager.py:257: in _run_git
+    return subprocess.run(
+..\..\..\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:578: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['git', '-c', 'core.hooksPath=C:\\Users\\$USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d0ebd57e-2c43-4c45-8f7e-225d08211dff}\\Temp\\codeforge-git-config-3445uw3f\\hooks', 'clone', '--no-recurse-submodules', '--template', 'C:\\Users\\$USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d0ebd57e-2c43-4c45-8f7e-225d08211dff}\\Temp\\codeforge-git-config-3445uw3f\\templates', '--', 'file:///C:/Users/Valaboju%20Anuvardhan/OneDrive/Desktop/codeforge-ai-git/workspace/pytest-full-final/test_local_repository_clone0/source', '$PROJECT_ROOT\\workspace\\pytest-full-final\\test_local_repository_clone0\\workspace\\source-jf60_dos']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+tests\test_git_manager_integration.py:83: in test_local_repository_clone
+    result = clone_local(
+tests\test_git_manager_integration.py:75: in clone_local
+    return _clone_local_repository_for_tests(
+repository\git_manager.py:742: in _clone_local_repository_for_tests
+    return _clone_repository_source(
+repository\git_manager.py:507: in _clone_repository_source
+    _run_git(
+repository\git_manager.py:311: in _run_git
+    raise RepositoryError(
+E   repository.git_manager.RepositoryError: Git operation failed.
+____________________________ test_branch_selection ____________________________
+repository\git_manager.py:257: in _run_git
+    return subprocess.run(
+..\..\..\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:578: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['git', '-c', 'core.hooksPath=C:\\Users\\$USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d0ebd57e-2c43-4c45-8f7e-225d08211dff}\\Temp\\codeforge-git-config-z402vfjb\\hooks', 'clone', '--no-recurse-submodules', '--template', 'C:\\Users\\$USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d0ebd57e-2c43-4c45-8f7e-225d08211dff}\\Temp\\codeforge-git-config-z402vfjb\\templates', '--branch', 'feature/test', '--single-branch', '--', 'file:///C:/Users/Valaboju%20Anuvardhan/OneDrive/Desktop/codeforge-ai-git/workspace/pytest-full-final/test_branch_selection0/source', '$PROJECT_ROOT\\workspace\\pytest-full-final\\test_branch_selection0\\workspace\\source-a7cl78oe']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+tests\test_git_manager_integration.py:109: in test_branch_selection
+    result = clone_local(
+tests\test_git_manager_integration.py:75: in clone_local
+    return _clone_local_repository_for_tests(
+repository\git_manager.py:742: in _clone_local_repository_for_tests
+    return _clone_repository_source(
+repository\git_manager.py:507: in _clone_repository_source
+    _run_git(
+repository\git_manager.py:311: in _run_git
+    raise RepositoryError(
+E   repository.git_manager.RepositoryError: Git operation failed.
+_____________________________ test_tag_selection ______________________________
+repository\git_manager.py:257: in _run_git
+    return subprocess.run(
+..\..\..\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:578: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['git', '-c', 'core.hooksPath=C:\\Users\\$USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d0ebd57e-2c43-4c45-8f7e-225d08211dff}\\Temp\\codeforge-git-config-ock7gcyg\\hooks', 'clone', '--no-recurse-submodules', '--template', 'C:\\Users\\$USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d0ebd57e-2c43-4c45-8f7e-225d08211dff}\\Temp\\codeforge-git-config-ock7gcyg\\templates', '--branch', 'v1.0', '--single-branch', '--', 'file:///C:/Users/Valaboju%20Anuvardhan/OneDrive/Desktop/codeforge-ai-git/workspace/pytest-full-final/test_tag_selection0/source', '$PROJECT_ROOT\\workspace\\pytest-full-final\\test_tag_selection0\\workspace\\source-lw99nex0']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+tests\test_git_manager_integration.py:133: in test_tag_selection
+    result = clone_local(
+tests\test_git_manager_integration.py:75: in clone_local
+    return _clone_local_repository_for_tests(
+repository\git_manager.py:742: in _clone_local_repository_for_tests
+    return _clone_repository_source(
+repository\git_manager.py:507: in _clone_repository_source
+    _run_git(
+repository\git_manager.py:311: in _run_git
+    raise RepositoryError(
+E   repository.git_manager.RepositoryError: Git operation failed.
+____________________________ test_commit_selection ____________________________
+repository\git_manager.py:257: in _run_git
+    return subprocess.run(
+..\..\..\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:578: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['git', '-c', 'core.hooksPath=C:\\Users\\$USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d0ebd57e-2c43-4c45-8f7e-225d08211dff}\\Temp\\codeforge-git-config-g8wg1kyc\\hooks', 'clone', '--no-recurse-submodules', '--template', 'C:\\Users\\$USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d0ebd57e-2c43-4c45-8f7e-225d08211dff}\\Temp\\codeforge-git-config-g8wg1kyc\\templates', '--', 'file:///C:/Users/Valaboju%20Anuvardhan/OneDrive/Desktop/codeforge-ai-git/workspace/pytest-full-final/test_commit_selection0/source', '$PROJECT_ROOT\\workspace\\pytest-full-final\\test_commit_selection0\\workspace\\source-1dsu8199']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+tests\test_git_manager_integration.py:157: in test_commit_selection
+    result = clone_local(
+tests\test_git_manager_integration.py:75: in clone_local
+    return _clone_local_repository_for_tests(
+repository\git_manager.py:742: in _clone_local_repository_for_tests
+    return _clone_repository_source(
+repository\git_manager.py:507: in _clone_repository_source
+    _run_git(
+repository\git_manager.py:311: in _run_git
+    raise RepositoryError(
+E   repository.git_manager.RepositoryError: Git operation failed.
+_____________________ test_file_count_limit_cleans_clone ______________________
+tests\test_git_manager_integration.py:216: in test_file_count_limit_cleans_clone
+    assert error.value.code == "FILE_LIMIT_EXCEEDED"
+E   AssertionError: assert 'GIT_OPERATION_FAILED' == 'FILE_LIMIT_EXCEEDED'
+E     
+E     - FILE_LIMIT_EXCEEDED
+E     + GIT_OPERATION_FAILED
+______________________ test_file_size_limit_cleans_clone ______________________
+tests\test_git_manager_integration.py:232: in test_file_size_limit_cleans_clone
+    assert error.value.code == "FILE_SIZE_LIMIT_EXCEEDED"
+E   AssertionError: assert 'GIT_OPERATION_FAILED' == 'FILE_SIZE_LIMIT_EXCEEDED'
+E     
+E     - FILE_SIZE_LIMIT_EXCEEDED
+E     + GIT_OPERATION_FAILED
+_______________________ test_storage_limit_cleans_clone _______________________
+tests\test_git_manager_integration.py:248: in test_storage_limit_cleans_clone
+    assert error.value.code == "DISK_LIMIT_EXCEEDED"
+E   AssertionError: assert 'GIT_OPERATION_FAILED' == 'DISK_LIMIT_EXCEEDED'
+E     
+E     - DISK_LIMIT_EXCEEDED
+E     + GIT_OPERATION_FAILED
+=========================== short test summary info ===========================
+FAILED tests/test_git_manager_integration.py::test_local_repository_clone - r...
+FAILED tests/test_git_manager_integration.py::test_branch_selection - reposit...
+FAILED tests/test_git_manager_integration.py::test_tag_selection - repository...
+FAILED tests/test_git_manager_integration.py::test_commit_selection - reposit...
+FAILED tests/test_git_manager_integration.py::test_file_count_limit_cleans_clone
+FAILED tests/test_git_manager_integration.py::test_file_size_limit_cleans_clone
+FAILED tests/test_git_manager_integration.py::test_storage_limit_cleans_clone
+7 failed, 105 passed in 93.45s (0:01:33)

@@ -1,0 +1,85 @@
+{
+  "task_id": "click-0001-shared-default-namespaces",
+  "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+  "stages": {
+    "baseline_regression": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\regression_tests\\test_defaults.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.464,
+      "passed": 46,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "..............................................                           [100%]\n46 passed in 0.10s\n"
+    },
+    "nop_feature": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\feature_tests\\test_codeforge_shared_defaults.py"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 1.254,
+      "passed": 1,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n_____ test_shared_defaults_merge_with_command_overrides_without_mutation ______\n\n    def test_shared_defaults_merge_with_command_overrides_without_mutation():\n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command()\n        @click.option(\"--region\")\n        @click.option(\"--retries\", type=int)\n        def deploy(region, retries):\n            click.echo(f\"{region}/{retries}\")\n    \n        defaults = {\n            \"*\": {\"region\": \"global\", \"retries\": 2},\n            \"deploy\": {\"region\": \"eu\"},\n        }\n        result = CliRunner().invoke(cli, [\"deploy\"], default_map=defaults)\n    \n        assert result.exit_code == 0\n>       assert result.output == \"eu/2\\n\"\nE       AssertionError: assert 'eu/None\\n' == 'eu/2\\n'\nE         \nE         - eu/2\nE         + eu/None\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\feature_tests\\test_codeforge_shared_defaults.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\feature_tests\\test_codeforge_shared_defaults.py::test_shared_defaults_merge_with_command_overrides_without_mutation\n1 failed, 1 passed in 0.18s\n"
+    },
+    "oracle_feature": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\feature_tests\\test_codeforge_shared_defaults.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.421,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "..                                                                       [100%]\n2 passed in 0.57s\n"
+    },
+    "oracle_regression": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\regression_tests\\test_defaults.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.028,
+      "passed": 46,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "..............................................                           [100%]\n46 passed in 0.10s\n"
+    }
+  },
+  "passed": true,
+  "patch_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "patch_apply": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "evidence_path": "evidence/local-validation.json",
+  "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0001-shared-default-namespaces-local-validation.json"
+}

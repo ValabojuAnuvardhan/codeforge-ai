@@ -1,0 +1,53 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1101,6 +1101,7 @@
+     writable: bool
+     executable: bool
+     resolve_path: bool
++    expand_user: bool
+     allow_dash: bool
+     name: str
+ 
+@@ -1112,6 +1113,7 @@
+         writable: bool = False,
+         readable: bool = True,
+         resolve_path: bool = False,
++        expand_user: bool = False,
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
+@@ -1123,6 +1125,7 @@
+         self.writable = writable
+         self.executable = executable
+         self.resolve_path = resolve_path
++        self.expand_user = expand_user
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
+ 
+@@ -1140,6 +1143,7 @@
+             "dir_okay": self.dir_okay,
+             "writable": self.writable,
+             "readable": self.readable,
++            "expand_user": self.expand_user,
+             "allow_dash": self.allow_dash,
+             **super().to_info_dict(),
+         }
+@@ -1170,6 +1174,9 @@
+         is_dash = self.file_okay and self.allow_dash and rv == dash
+ 
+         if not is_dash:
++            if self.expand_user:
++                rv = os.path.expanduser(rv)
++
+             if self.resolve_path:
+                 rv = os.path.realpath(rv)
+ 
+@@ -1221,7 +1228,7 @@
+                     ctx,
+                 )
+ 
+-            if self.executable and not os.access(value, os.X_OK):
++            if self.executable and not os.access(rv, os.X_OK):
+                 self.fail(
+                     _("{name} {filename!r} is not executable.").format(
+                         name=self.name.title(), filename=format_filename(value)

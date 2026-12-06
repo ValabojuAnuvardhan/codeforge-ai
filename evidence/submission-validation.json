@@ -1,0 +1,773 @@
+{
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "docker_available": false,
+  "tasks": [
+    {
+      "task_id": "click-0001-shared-default-namespaces",
+      "title": "Support Shared Nested Command Defaults",
+      "task_type": "requirement_change",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "harbor_package": {
+        "task_name": "codeforge-ai/click__click-0001-shared-default-namespaces",
+        "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "feature_test_count": 2,
+        "regression_test_count": 1,
+        "harbor_package_structure": "valid",
+        "harbor_parser": {
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "[]\n",
+          "stderr": ""
+        }
+      },
+      "local_validation": {
+        "task_id": "click-0001-shared-default-namespaces",
+        "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+        "stages": {
+          "baseline_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\regression_tests\\test_defaults.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.464,
+            "passed": 46,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "..............................................                           [100%]\n46 passed in 0.10s\n"
+          },
+          "nop_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\feature_tests\\test_codeforge_shared_defaults.py"
+            ],
+            "exit_code": 1,
+            "duration_seconds": 1.254,
+            "passed": 1,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n_____ test_shared_defaults_merge_with_command_overrides_without_mutation ______\n\n    def test_shared_defaults_merge_with_command_overrides_without_mutation():\n        @click.group()\n        def cli():\n            pass\n    \n        @cli.command()\n        @click.option(\"--region\")\n        @click.option(\"--retries\", type=int)\n        def deploy(region, retries):\n            click.echo(f\"{region}/{retries}\")\n    \n        defaults = {\n            \"*\": {\"region\": \"global\", \"retries\": 2},\n            \"deploy\": {\"region\": \"eu\"},\n        }\n        result = CliRunner().invoke(cli, [\"deploy\"], default_map=defaults)\n    \n        assert result.exit_code == 0\n>       assert result.output == \"eu/2\\n\"\nE       AssertionError: assert 'eu/None\\n' == 'eu/2\\n'\nE         \nE         - eu/2\nE         + eu/None\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\feature_tests\\test_codeforge_shared_defaults.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\feature_tests\\test_codeforge_shared_defaults.py::test_shared_defaults_merge_with_command_overrides_without_mutation\n1 failed, 1 passed in 0.18s\n"
+          },
+          "oracle_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\feature_tests\\test_codeforge_shared_defaults.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.421,
+            "passed": 2,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "..                                                                       [100%]\n2 passed in 0.57s\n"
+          },
+          "oracle_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces\\tests\\regression_tests\\test_defaults.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.028,
+            "passed": 46,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "..............................................                           [100%]\n46 passed in 0.10s\n"
+          }
+        },
+        "passed": true,
+        "patch_check": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "patch_apply": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "evidence_path": "evidence/local-validation.json",
+        "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0001-shared-default-namespaces-local-validation.json"
+      },
+      "harbor_execution": {
+        "task_dir": "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces",
+        "runs": {
+          "nop": {
+            "agent": "nop",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0001-shared-default-namespaces\\nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          },
+          "oracle": {
+            "agent": "oracle",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0001-shared-default-namespaces",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0001-shared-default-namespaces\\oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          }
+        }
+      }
+    },
+    {
+      "task_id": "click-0002-choice-input-aliases",
+      "title": "Add Canonical Choice Input Aliases",
+      "task_type": "feature",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "harbor_package": {
+        "task_name": "codeforge-ai/click__click-0002-choice-input-aliases",
+        "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "feature_test_count": 2,
+        "regression_test_count": 1,
+        "harbor_package_structure": "valid",
+        "harbor_parser": {
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "[]\n",
+          "stderr": ""
+        }
+      },
+      "local_validation": {
+        "task_id": "click-0002-choice-input-aliases",
+        "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+        "stages": {
+          "baseline_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases\\tests\\regression_tests\\test_Choice.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.498,
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": ".                                                                        [100%]\n1 passed in 0.05s\n"
+          },
+          "nop_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py"
+            ],
+            "exit_code": 1,
+            "duration_seconds": 1.199,
+            "passed": 0,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n_____ test_choice_aliases_return_canonical_values_and_keep_help_canonical _____\n\n    def test_choice_aliases_return_canonical_values_and_keep_help_canonical():\n>       choice = click.Choice(\n            [\"development\", \"production\"],\n            aliases={\"dev\": \"development\", \"prod\": \"production\"},\n        )\nE       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py:8: TypeError\n_____ test_choice_aliases_share_normalization_and_reject_invalid_mappings _____\n\n    def test_choice_aliases_share_normalization_and_reject_invalid_mappings():\n>       choice = click.Choice(\n            [\"production\"], case_sensitive=False, aliases={\"live\": \"production\"}\n        )\nE       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py:29: TypeError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py::test_choice_aliases_return_canonical_values_and_keep_help_canonical\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py::test_choice_aliases_share_normalization_and_reject_invalid_mappings\n2 failed in 0.23s\n"
+          },
+          "oracle_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases\\tests\\feature_tests\\test_codeforge_choice_aliases.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.599,
+            "passed": 2,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "..                                                                       [100%]\n2 passed in 0.55s\n"
+          },
+          "oracle_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases\\tests\\regression_tests\\test_Choice.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.074,
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": ".                                                                        [100%]\n1 passed in 0.04s\n"
+          }
+        },
+        "passed": true,
+        "patch_check": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "patch_apply": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "evidence_path": "evidence/local-validation.json",
+        "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0002-choice-input-aliases-local-validation.json"
+      },
+      "harbor_execution": {
+        "task_dir": "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases",
+        "runs": {
+          "nop": {
+            "agent": "nop",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0002-choice-input-aliases\\nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          },
+          "oracle": {
+            "agent": "oracle",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0002-choice-input-aliases",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0002-choice-input-aliases\\oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          }
+        }
+      }
+    },
+    {
+      "task_id": "click-0003-path-expand-user",
+      "title": "Add Opt-In Home Directory Expansion for Paths",
+      "task_type": "feature",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "harbor_package": {
+        "task_name": "codeforge-ai/click__click-0003-path-expand-user",
+        "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "feature_test_count": 3,
+        "regression_test_count": 1,
+        "harbor_package_structure": "valid",
+        "harbor_parser": {
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "[]\n",
+          "stderr": ""
+        }
+      },
+      "local_validation": {
+        "task_id": "click-0003-path-expand-user",
+        "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+        "stages": {
+          "baseline_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0003-path-expand-user\\tests\\regression_tests\\test_Path.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 2.1,
+            "passed": 7,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 2,
+            "output": ".s.s.....                                                                [100%]\n7 passed, 2 skipped in 0.48s\n"
+          },
+          "nop_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0003-path-expand-user\\tests\\feature_tests\\test_codeforge_path_expand_user.py"
+            ],
+            "exit_code": 1,
+            "duration_seconds": 1.271,
+            "passed": 0,
+            "failed": 3,
+            "errors": 0,
+            "skipped": 0,
+            "output": "FFF                                                                      [100%]\n================================== FAILURES ===================================\n__________ test_path_can_expand_home_only_when_explicitly_requested ___________\n\ntmp_path = WindowsPath('C:/Users/$USER/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{499616ff-ff15-4cec-87dd-dcaf2f1d1673}/Temp/pytest-of-unknown/pytest-1/test_path_can_expand_home_only0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002287DBD0510>\n\n    def test_path_can_expand_home_only_when_explicitly_requested(tmp_path, monkeypatch):\n        home = tmp_path / \"home\"\n        home.mkdir()\n        target = home / \"settings.ini\"\n        target.write_text(\"enabled=true\\n\", encoding=\"utf-8\")\n        monkeypatch.setenv(\"HOME\", str(home))\n        monkeypatch.setenv(\"USERPROFILE\", str(home))\n    \n>       expanded = click.Path(exists=True, expand_user=True, path_type=StdPath)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: Path.__init__() got an unexpected keyword argument 'expand_user'\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0003-path-expand-user\\tests\\feature_tests\\test_codeforge_path_expand_user.py:16: TypeError\n_____________ test_path_expand_user_keeps_allowed_dash_unchanged ______________\n\n    def test_path_expand_user_keeps_allowed_dash_unchanged():\n>       path = click.Path(allow_dash=True, expand_user=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: Path.__init__() got an unexpected keyword argument 'expand_user'\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0003-path-expand-user\\tests\\feature_tests\\test_codeforge_path_expand_user.py:24: TypeError\n________________ test_path_expand_user_is_exposed_in_info_dict ________________\n\n    def test_path_expand_user_is_exposed_in_info_dict():\n>       assert click.Path(expand_user=True).to_info_dict()[\"expand_user\"] is True\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: Path.__init__() got an unexpected keyword argument 'expand_user'\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0003-path-expand-user\\tests\\feature_tests\\test_codeforge_path_expand_user.py:29: TypeError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0003-path-expand-user\\tests\\feature_tests\\test_codeforge_path_expand_user.py::test_path_can_expand_home_only_when_explicitly_requested\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0003-path-expand-user\\tests\\feature_tests\\test_codeforge_path_expand_user.py::test_path_expand_user_keeps_allowed_dash_unchanged\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0003-path-expand-user\\tests\\feature_tests\\test_codeforge_path_expand_user.py::test_path_expand_user_is_exposed_in_info_dict\n3 failed in 0.24s\n"
+          },
+          "oracle_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0003-path-expand-user\\tests\\feature_tests\\test_codeforge_path_expand_user.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.725,
+            "passed": 3,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "...                                                                      [100%]\n3 passed in 0.73s\n"
+          },
+          "oracle_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0003-path-expand-user\\tests\\regression_tests\\test_Path.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.842,
+            "passed": 7,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 2,
+            "output": ".s.s.....                                                                [100%]\n7 passed, 2 skipped in 0.73s\n"
+          }
+        },
+        "passed": true,
+        "patch_check": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "patch_apply": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "evidence_path": "evidence/local-validation.json",
+        "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0003-path-expand-user-local-validation.json"
+      },
+      "harbor_execution": {
+        "task_dir": "$PROJECT_ROOT\\generated_tasks\\click-0003-path-expand-user",
+        "runs": {
+          "nop": {
+            "agent": "nop",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0003-path-expand-user",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0003-path-expand-user\\nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          },
+          "oracle": {
+            "agent": "oracle",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0003-path-expand-user",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0003-path-expand-user\\oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          }
+        }
+      }
+    },
+    {
+      "task_id": "click-0004-auto-envvar-error-hints",
+      "title": "Expose Derived Environment Variables in Option Errors",
+      "task_type": "requirement_change",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "harbor_package": {
+        "task_name": "codeforge-ai/click__click-0004-auto-envvar-error-hints",
+        "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "feature_test_count": 2,
+        "regression_test_count": 1,
+        "harbor_package_structure": "valid",
+        "harbor_parser": {
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "[]\n",
+          "stderr": ""
+        }
+      },
+      "local_validation": {
+        "task_id": "click-0004-auto-envvar-error-hints",
+        "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+        "stages": {
+          "baseline_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\regression_tests\\test_options.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 2.466,
+            "passed": 676,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "........................................................................ [ 10%]\n........................................................................ [ 21%]\n........................................................................ [ 31%]\n........................................................................ [ 42%]\n........................................................................ [ 53%]\n........................................................................ [ 63%]\n........................................................................ [ 74%]\n........................................................................ [ 85%]\n........................................................................ [ 95%]\n............................                                             [100%]\n676 passed in 0.90s\n"
+          },
+          "nop_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\feature_tests\\test_codeforge_auto_envvar_hints.py"
+            ],
+            "exit_code": 1,
+            "duration_seconds": 1.212,
+            "passed": 1,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n_________ test_auto_envvar_is_shown_in_required_and_conversion_errors _________\n\n    def test_auto_envvar_is_shown_in_required_and_conversion_errors():\n        @click.command(context_settings={\"auto_envvar_prefix\": \"my-app\"})\n        @click.option(\"--port\", required=True, type=int, show_envvar=True)\n        def cli(port):\n            click.echo(port)\n    \n        runner = CliRunner()\n        missing = runner.invoke(cli, [])\n        invalid = runner.invoke(cli, [\"--port\", \"not-an-int\"])\n    \n        assert missing.exit_code == 2\n        assert invalid.exit_code == 2\n>       assert \"env var: 'MY_APP_PORT'\" in missing.output\nE       assert \"env var: 'MY_APP_PORT'\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--port'.\\n\"\nE        +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--port'.\\n\" = <Result SystemExit(2)>.output\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\feature_tests\\test_codeforge_auto_envvar_hints.py:17: AssertionError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\feature_tests\\test_codeforge_auto_envvar_hints.py::test_auto_envvar_is_shown_in_required_and_conversion_errors\n1 failed, 1 passed in 0.21s\n"
+          },
+          "oracle_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\feature_tests\\test_codeforge_auto_envvar_hints.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.551,
+            "passed": 2,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "..                                                                       [100%]\n2 passed in 0.54s\n"
+          },
+          "oracle_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints\\tests\\regression_tests\\test_options.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.962,
+            "passed": 676,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "........................................................................ [ 10%]\n........................................................................ [ 21%]\n........................................................................ [ 31%]\n........................................................................ [ 42%]\n........................................................................ [ 53%]\n........................................................................ [ 63%]\n........................................................................ [ 74%]\n........................................................................ [ 85%]\n........................................................................ [ 95%]\n............................                                             [100%]\n676 passed in 0.88s\n"
+          }
+        },
+        "passed": true,
+        "patch_check": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "patch_apply": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "evidence_path": "evidence/local-validation.json",
+        "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0004-auto-envvar-error-hints-local-validation.json"
+      },
+      "harbor_execution": {
+        "task_dir": "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints",
+        "runs": {
+          "nop": {
+            "agent": "nop",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0004-auto-envvar-error-hints\\nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          },
+          "oracle": {
+            "agent": "oracle",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0004-auto-envvar-error-hints",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0004-auto-envvar-error-hints\\oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          }
+        }
+      }
+    },
+    {
+      "task_id": "click-0005-command-collection-collision-policy",
+      "title": "Make CommandCollection Source Collisions Explicit",
+      "task_type": "requirement_change",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "harbor_package": {
+        "task_name": "codeforge-ai/click__click-0005-command-collection-collision-policy",
+        "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "feature_test_count": 2,
+        "regression_test_count": 1,
+        "harbor_package_structure": "valid",
+        "harbor_parser": {
+          "status": "passed",
+          "exit_code": 0,
+          "stdout": "[]\n",
+          "stderr": ""
+        }
+      },
+      "local_validation": {
+        "task_id": "click-0005-command-collection-collision-policy",
+        "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+        "stages": {
+          "baseline_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\regression_tests\\test_commands.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.874,
+            "passed": 104,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "........................................................................ [ 69%]\n................................                                         [100%]\n104 passed in 0.17s\n"
+          },
+          "nop_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py"
+            ],
+            "exit_code": 1,
+            "duration_seconds": 1.332,
+            "passed": 0,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n________ test_command_collection_can_reject_ambiguous_source_commands _________\n\n    def test_command_collection_can_reject_ambiguous_source_commands():\n        first = _source(\"first\", \"first-status\")\n        second = _source(\"second\", \"second-status\")\n        runner = CliRunner()\n    \n        legacy = click.CommandCollection(sources=[first, second])\n>       strict = click.CommandCollection(\n            sources=[first, second], collision_policy=\"error\"\n        )\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py:23: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\click\\core.py:2165: in __init__\n    super().__init__(name, **kwargs)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <[AttributeError(\"'CommandCollection' object has no attribute 'name'\") raised in repr()] CommandCollection object at 0x2cd6d900550>\nname = None, commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None, kwargs = {'collision_policy': 'error'}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'collision_policy'\n\nsrc\\click\\core.py:1743: TypeError\n_____ test_collection_collision_policy_validates_and_direct_commands_win ______\n\n    def test_collection_collision_policy_validates_and_direct_commands_win():\n        source = _source(\"source\", \"source-status\")\n>       collection = click.CommandCollection(\n            sources=[source], collision_policy=\"error\"\n        )\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py:37: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\click\\core.py:2165: in __init__\n    super().__init__(name, **kwargs)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <[AttributeError(\"'CommandCollection' object has no attribute 'name'\") raised in repr()] CommandCollection object at 0x2cd6d900a50>\nname = None, commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None, kwargs = {'collision_policy': 'error'}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'collision_policy'\n\nsrc\\click\\core.py:1743: TypeError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py::test_command_collection_can_reject_ambiguous_source_commands\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py::test_collection_collision_policy_validates_and_direct_commands_win\n2 failed in 0.25s\n"
+          },
+          "oracle_feature": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.542,
+            "passed": 2,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "..                                                                       [100%]\n2 passed in 0.52s\n"
+          },
+          "oracle_regression": {
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "--disable-warnings",
+              "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\regression_tests\\test_commands.py"
+            ],
+            "exit_code": 0,
+            "duration_seconds": 1.311,
+            "passed": 104,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "output": "........................................................................ [ 69%]\n................................                                         [100%]\n104 passed in 0.16s\n"
+          }
+        },
+        "passed": true,
+        "patch_check": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "patch_apply": {
+          "exit_code": 0,
+          "output": ""
+        },
+        "evidence_path": "evidence/local-validation.json",
+        "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0005-command-collection-collision-policy-local-validation.json"
+      },
+      "harbor_execution": {
+        "task_dir": "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy",
+        "runs": {
+          "nop": {
+            "agent": "nop",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy",
+              "-a",
+              "nop",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0005-command-collection-collision-policy\\nop",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          },
+          "oracle": {
+            "agent": "oracle",
+            "command": [
+              "$PROJECT_ROOT\\.venv\\Scripts\\harbor.exe",
+              "run",
+              "-p",
+              "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy",
+              "-a",
+              "oracle",
+              "-k",
+              "1",
+              "-o",
+              "$PROJECT_ROOT\\evidence\\harbor\\click-0005-command-collection-collision-policy\\oracle",
+              "--no-delete",
+              "-y"
+            ],
+            "exit_code": 1,
+            "reward": null,
+            "outcome": "blocked: docker unavailable",
+            "stdout": "",
+            "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n"
+          }
+        }
+      }
+    }
+  ]
+}

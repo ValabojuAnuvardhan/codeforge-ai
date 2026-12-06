@@ -1,0 +1,85 @@
+{
+  "task_id": "click-0004-auto-envvar-error-hints",
+  "title": "Expose Derived Environment Variables in Option Errors",
+  "task_type": "requirement_change",
+  "description": "Show the auto-derived environment variable in option errors when it is already shown in help.",
+  "source_repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "source_paths": [
+    "src/click/core.py"
+  ],
+  "symbols": [
+    "Option.get_error_hint",
+    "Option.resolve_envvar_value"
+  ],
+  "feature_test_ids": [
+    "tests/feature_tests/test_codeforge_auto_envvar_hints.py::test_auto_envvar_is_shown_in_required_and_conversion_errors",
+    "tests/feature_tests/test_codeforge_auto_envvar_hints.py::test_auto_envvar_hints_respect_explicit_names_and_disclosure_settings"
+  ],
+  "regression_test_ids": [
+    "tests/regression_tests/test_options.py::test_missing_envvar_sequence"
+  ],
+  "reference_patch_sha256": "6094f16b2c784e30fbcb9c340ef0452a47e1ad949cb7c943bc3319418e82fa95",
+  "validation": {
+    "baseline": "passed",
+    "nop": "blocked: docker unavailable",
+    "oracle": "blocked: docker unavailable"
+  },
+  "local_validation": {
+    "passed": true,
+    "evidence_path": "evidence/local-validation.json",
+    "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0004-auto-envvar-error-hints-local-validation.json",
+    "stages": {
+      "baseline_regression": {
+        "exit_code": 0,
+        "duration_seconds": 2.466,
+        "passed": 676,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "nop_feature": {
+        "exit_code": 1,
+        "duration_seconds": 1.212,
+        "passed": 1,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_feature": {
+        "exit_code": 0,
+        "duration_seconds": 1.551,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_regression": {
+        "exit_code": 0,
+        "duration_seconds": 1.962,
+        "passed": 676,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "patch_check_exit_code": 0,
+    "patch_apply_exit_code": 0
+  },
+  "harbor_validation": {
+    "nop": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/nop",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0004-auto-envvar-error-hints\\nop"
+    },
+    "oracle": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/oracle",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0004-auto-envvar-error-hints\\oracle"
+    }
+  }
+}

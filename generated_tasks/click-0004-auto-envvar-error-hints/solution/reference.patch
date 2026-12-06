@@ -1,0 +1,24 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3253,8 +3253,19 @@
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         result = super().get_error_hint(ctx)
+-        if self.show_envvar and self.envvar:
+-            envvars = [self.envvar] if isinstance(self.envvar, str) else self.envvar
++        envvars = self.envvar
++
++        if (
++            not envvars
++            and ctx is not None
++            and self.allow_from_autoenv
++            and ctx.auto_envvar_prefix is not None
++            and self.name
++        ):
++            envvars = (f"{ctx.auto_envvar_prefix}_{self.name.upper()}",)
++
++        if self.show_envvar and envvars:
++            envvars = [envvars] if isinstance(envvars, str) else envvars
+             # An environment variable is allowed to feature a space or a comma on all
+             # platforms, hence the quotes around each.
+             var_str = ", ".join(f"'{var}'" for var in envvars)

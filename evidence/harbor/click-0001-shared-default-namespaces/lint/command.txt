@@ -1,0 +1,2 @@
+.venv/Scripts/harbor.exe lint --json generated_tasks/click-0001-shared-default-namespaces
+working_directory=$PROJECT_ROOT

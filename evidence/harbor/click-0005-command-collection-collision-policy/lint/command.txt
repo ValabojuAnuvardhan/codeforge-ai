@@ -1,0 +1,2 @@
+.venv/Scripts/harbor.exe lint --json generated_tasks/click-0005-command-collection-collision-policy
+working_directory=$PROJECT_ROOT

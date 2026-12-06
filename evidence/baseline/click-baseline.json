@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/pallets/click",
+  "checkout_path": "workspace/pallets-click-8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "git_state": "clean detached checkout at Click 8.5.1",
+  "build": {
+    "command": "python -m pip install -e . --no-deps --no-build-isolation",
+    "exit_code": 0,
+    "backend": "flit_core 3.12.0",
+    "note": "The standard isolated build first failed because this environment could not resolve pypi.org. The same declared Flit backend then built and installed successfully from the already-installed build backend with isolation disabled."
+  },
+  "test": {
+    "command": "python -m pytest -q",
+    "exit_code": 0,
+    "passed": 2350,
+    "skipped": 108,
+    "deselected": 31000,
+    "xfailed": 1,
+    "duration_seconds": 7.45,
+    "log": "evidence/baseline/click-pytest.log"
+  }
+}

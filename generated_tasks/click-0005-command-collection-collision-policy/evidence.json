@@ -1,0 +1,86 @@
+{
+  "task_id": "click-0005-command-collection-collision-policy",
+  "title": "Make CommandCollection Source Collisions Explicit",
+  "task_type": "requirement_change",
+  "description": "Allow a composed command collection to reject source-order ambiguity.",
+  "source_repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "source_paths": [
+    "src/click/core.py"
+  ],
+  "symbols": [
+    "CommandCollection.__init__",
+    "CommandCollection.get_command",
+    "CommandCollection.resolve_command"
+  ],
+  "feature_test_ids": [
+    "tests/feature_tests/test_codeforge_collection_collisions.py::test_command_collection_can_reject_ambiguous_source_commands",
+    "tests/feature_tests/test_codeforge_collection_collisions.py::test_collection_collision_policy_validates_and_direct_commands_win"
+  ],
+  "regression_test_ids": [
+    "tests/regression_tests/test_commands.py::test_group_add_command_name"
+  ],
+  "reference_patch_sha256": "913a4f280bd6a4b0abed103bc9956621903f910c6c4b8ec31159f7009b5d65c2",
+  "validation": {
+    "baseline": "passed",
+    "nop": "blocked: docker unavailable",
+    "oracle": "blocked: docker unavailable"
+  },
+  "local_validation": {
+    "passed": true,
+    "evidence_path": "evidence/local-validation.json",
+    "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0005-command-collection-collision-policy-local-validation.json",
+    "stages": {
+      "baseline_regression": {
+        "exit_code": 0,
+        "duration_seconds": 1.874,
+        "passed": 104,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "nop_feature": {
+        "exit_code": 1,
+        "duration_seconds": 1.332,
+        "passed": 0,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_feature": {
+        "exit_code": 0,
+        "duration_seconds": 1.542,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "oracle_regression": {
+        "exit_code": 0,
+        "duration_seconds": 1.311,
+        "passed": 104,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "patch_check_exit_code": 0,
+    "patch_apply_exit_code": 0
+  },
+  "harbor_validation": {
+    "nop": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/nop",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0005-command-collection-collision-policy\\nop"
+    },
+    "oracle": {
+      "outcome": "blocked: docker unavailable",
+      "exit_code": 1,
+      "reward": null,
+      "evidence_dir": "evidence/harbor/oracle",
+      "external_evidence_dir": "$PROJECT_ROOT\\evidence\\harbor\\click-0005-command-collection-collision-policy\\oracle"
+    }
+  }
+}

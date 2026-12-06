@@ -1,0 +1,85 @@
+{
+  "task_id": "click-0005-command-collection-collision-policy",
+  "repository": "$PROJECT_ROOT\\workspace\\pallets-click-8.5.1",
+  "stages": {
+    "baseline_regression": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\regression_tests\\test_commands.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.874,
+      "passed": 104,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "........................................................................ [ 69%]\n................................                                         [100%]\n104 passed in 0.17s\n"
+    },
+    "nop_feature": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 1.332,
+      "passed": 0,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n________ test_command_collection_can_reject_ambiguous_source_commands _________\n\n    def test_command_collection_can_reject_ambiguous_source_commands():\n        first = _source(\"first\", \"first-status\")\n        second = _source(\"second\", \"second-status\")\n        runner = CliRunner()\n    \n        legacy = click.CommandCollection(sources=[first, second])\n>       strict = click.CommandCollection(\n            sources=[first, second], collision_policy=\"error\"\n        )\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py:23: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\click\\core.py:2165: in __init__\n    super().__init__(name, **kwargs)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <[AttributeError(\"'CommandCollection' object has no attribute 'name'\") raised in repr()] CommandCollection object at 0x2cd6d900550>\nname = None, commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None, kwargs = {'collision_policy': 'error'}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'collision_policy'\n\nsrc\\click\\core.py:1743: TypeError\n_____ test_collection_collision_policy_validates_and_direct_commands_win ______\n\n    def test_collection_collision_policy_validates_and_direct_commands_win():\n        source = _source(\"source\", \"source-status\")\n>       collection = click.CommandCollection(\n            sources=[source], collision_policy=\"error\"\n        )\n\n..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py:37: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\click\\core.py:2165: in __init__\n    super().__init__(name, **kwargs)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <[AttributeError(\"'CommandCollection' object has no attribute 'name'\") raised in repr()] CommandCollection object at 0x2cd6d900a50>\nname = None, commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None, kwargs = {'collision_policy': 'error'}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'collision_policy'\n\nsrc\\click\\core.py:1743: TypeError\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py::test_command_collection_can_reject_ambiguous_source_commands\nFAILED ..\\..\\..\\..\\..\\..\\..\\..\\..\\OneDrive\\Desktop\\codeforge-ai-git\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py::test_collection_collision_policy_validates_and_direct_commands_win\n2 failed in 0.25s\n"
+    },
+    "oracle_feature": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\feature_tests\\test_codeforge_collection_collisions.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.542,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "..                                                                       [100%]\n2 passed in 0.52s\n"
+    },
+    "oracle_regression": {
+      "command": [
+        "$PROJECT_ROOT\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "$PROJECT_ROOT\\generated_tasks\\click-0005-command-collection-collision-policy\\tests\\regression_tests\\test_commands.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.311,
+      "passed": 104,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output": "........................................................................ [ 69%]\n................................                                         [100%]\n104 passed in 0.16s\n"
+    }
+  },
+  "passed": true,
+  "patch_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "patch_apply": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "evidence_path": "evidence/local-validation.json",
+  "external_evidence_path": "$PROJECT_ROOT\\evidence\\local\\click-0005-command-collection-collision-policy-local-validation.json"
+}

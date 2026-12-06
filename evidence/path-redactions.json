@@ -1,0 +1,8 @@
+{
+  "note": "Evidence outcomes and process output are retained. Machine-specific absolute paths were replaced with $PROJECT_ROOT or $USER for repository privacy; test results and rewards were not changed.",
+  "raw_unredacted_local_copies": "workspace/raw-evidence-before-redaction/",
+  "latest_test_log_source": "workspace/pytest-full-unsandboxed.log",
+  "latest_end_to_end_log_source": "workspace/e2e-run2/cli-output.log",
+  "evidence_files_scanned": 112,
+  "files_containing_path_placeholders": 43
+}
